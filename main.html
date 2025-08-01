@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Girlfriend Day 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffe4ec, #fff0f6, #ffeefb);
+      font-family: 'Segoe UI', sans-serif;
+      color: #4b2e4e;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .main-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      margin-bottom: 0.75rem;
+      color: #d84386;
+    }
+
+    p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 1rem auto 2rem;
+      line-height: 1.6;
+    }
+
+    .start-button {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #ff6fa9, #d84386);
+      color: white;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 111, 169, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .start-button:hover {
+      transform: scale(1.05);
+    }
+
+    .floating-heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at 30% 30%, #ff9ac8 0%, #ff6fa9 60%);
+      transform: rotate(45deg);
+      border-radius: 50% 50% 0 0;
+      animation: floatUp 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .floating-heart::before { top: -10px; left: 0; }
+    .floating-heart::after { left: 10px; top: 0; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(45deg);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.2) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <h1>Happy Girlfriend Day 💖</h1>
+    <p>
+      This is a little corner of the internet I built just for you.<br />
+      A place filled with photos, songs, confessions, and wishes. <br />
+    </p>
+    <button class="start-button" onclick="startSite()">Open the Gift 🎁</button>
+  </div>
+
+  <audio autoplay loop>
+  <source src="Frank Ocean - Ivy (320).mp3" type="audio/mp3">
+</audio>
+
+
+  <!-- Floating hearts -->
+  <script>
+    
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createHeart, i * 300);
+    }
+
+    function startSite() {
+      window.location.href = "index.html"; // change if your first page is named differently
+    }
+  </script>
+
+</body>
+</html>
